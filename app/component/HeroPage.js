@@ -23,7 +23,7 @@ const HeroPage = () => {
     // Animation for text elements
     gsap.from(textRef.current, {
       opacity: 0,
-      y: -600,
+      y: -250,
       duration: 2,
       ease: 'power2.out',
     });
@@ -40,7 +40,7 @@ const HeroPage = () => {
     // Animation for image
     gsap.from(imageRef.current, {
       opacity: 0,
-      y: 600,
+      y: 250,
       duration: 3,
       delay: 0,
       ease: 'power2.out',
