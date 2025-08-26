@@ -84,6 +84,7 @@ const Pagethree = () => {
               y: 0,
               opacity: 1,
               scale: 1,
+              stagger: 0.3,
               duration: 1,
               delay: index * 0.25, // Manual stagger effect
               ease: 'power3.out',
@@ -91,7 +92,7 @@ const Pagethree = () => {
                 trigger: ref.current,
                 start: 'top 80%',
                 end: 'top 30%',
-                scrub: 0.8,
+                scrub: 1.2,
               },
             }
           );
@@ -204,7 +205,7 @@ const Pagethree = () => {
           </h1>
           
             <div className='relative px-6 lg:px-0 lg:block grid grid-cols-1 sm:grid-cols-2 gap-[14px] sm:gap-[15px] md:gap-[16px] lg:gap-[20px] xl:gap-[24px] 2xl:gap-[32px]'>
-              <div className="lg:absolute lg:-top-[36%] xl:-top-[35%] 2xl:-top-[29%] left-[14%]">
+              <div ref={gridItem1Ref} className="lg:absolute lg:-top-[36%] xl:-top-[35%] 2xl:-top-[29%] left-[14%]">
                 <div className='relaive p-[15px] sm:p-[16px] md:p-[20px] lg:p-[24px] xl:p-[32px] 2xl:p-[36px] p3card'>
                   <h3 className="q42021 text-[14px] sm:text-[15px] md:text-[16px] lg:text-[20px] xl:text-[24px] 2xl:text-[32px]">Q4 2024</h3>
                   <p className="expantion mt-[12px] text-[12px] sm:text-[13px] md:text-[14px] lg:text-[15px] xl:text-[16px] 2xl:text-[22px]">Expansion of Multi-Chain Support</p>
@@ -212,7 +213,7 @@ const Pagethree = () => {
                   <Image className='w-[40px] lg:w-[48px] xl:w-[64px] 2xl:w-[92px] absolute -left-[14.5%] xl:-left-[14%] 2xl:-left-[20%] top-1/2 lg:block hidden' src={numbeingss} alt='Loading...' />
                 </div>
               </div>
-              <div className="lg:absolute lg:-top-[15%] xl:-top-[15%] 2xl:-top-[14%] left-[50%]">
+              <div ref={gridItem2Ref} className="lg:absolute lg:-top-[15%] xl:-top-[15%] 2xl:-top-[14%] left-[50%]">
                 <div className='relaive p-[15px] sm:p-[16px] md:p-[20px] lg:p-[24px] xl:p-[32px] 2xl:p-[36px] p3card'>
                   <h3 className="q42021 text-[14px] sm:text-[15px] md:text-[16px] lg:text-[20px] xl:text-[24px] 2xl:text-[32px]">Q4 2024</h3>
                   <p className="expantion mt-[12px] text-[12px] sm:text-[13px] md:text-[14px] lg:text-[15px] xl:text-[16px] 2xl:text-[22px]">Expansion of Multi-Chain Support</p>
@@ -220,7 +221,7 @@ const Pagethree = () => {
                   <Image className='w-[40px] lg:w-[48px] xl:w-[64px] 2xl:w-[92px] absolute -left-[14.5%] xl:-left-[14%] 2xl:-left-[20%] top-1/2 lg:block hidden' src={numbeingss} alt='Loading...' />
                 </div>
               </div>
-              <div className="lg:absolute bottom-[35%] right-[8%] xl:right-[9%] 2xl:right-[5%]">
+              <div ref={gridItem3Ref} className="lg:absolute bottom-[35%] right-[8%] xl:right-[9%] 2xl:right-[5%]">
                 <div className='relaive p-[15px] sm:p-[16px] md:p-[20px] lg:p-[24px] xl:p-[32px] 2xl:p-[36px] p3card'>
                   <h3 className="q42021 text-[14px] sm:text-[15px] md:text-[16px] lg:text-[20px] xl:text-[24px] 2xl:text-[32px]">Q4 2024</h3>
                   <p className="expantion mt-[12px] text-[12px] sm:text-[13px] md:text-[14px] lg:text-[15px] xl:text-[16px] 2xl:text-[22px]">Expansion of Multi-Chain Support</p>

@@ -1113,32 +1113,28 @@ text-transform: uppercase;
 .falconfont {
  color: #FFF;
 font-family: 'Inter';
-font-size: 24px;
 font-style: normal;
 font-weight: 500;
-
-
 opacity: 0.7;
 
 }
 
 .getstarted {
  display: flex;
-padding: 16px 16px 16px 32px;
-justify-content: space-between;
-align-items: center;
-align-self: stretch;
-border-radius: 16px;
-border: 1.643px solid rgba(255, 255, 255, 0.15);
-background: linear-gradient(145deg, #303030 -5.34%, rgba(20, 20, 20, 0.40) 15.37%, rgba(15, 15, 15, 0.10) 26.28%, rgba(14, 14, 14, 0.30) 77.97%, rgba(19, 19, 19, 0.10) 84.08%, #303030 104.31%);
-box-shadow: 0 0 19.93px 0 rgba(255, 255, 255, 0.15) inset;
+  /* padding: 16px 16px 16px 32px; */
+  justify-content: space-between;
+  align-items: center;
+  align-self: stretch;
+  border-radius: 16px;
+  border: 1.643px solid rgba(255, 255, 255, 0.15);
+  background: linear-gradient(145deg, #303030 -5.34%, rgba(20, 20, 20, 0.40) 15.37%, rgba(15, 15, 15, 0.10) 26.28%, rgba(14, 14, 14, 0.30) 77.97%, rgba(19, 19, 19, 0.10) 84.08%, #303030 104.31%);
+  box-shadow: 0 0 19.93px 0 rgba(255, 255, 255, 0.15) inset;
 }
 
 .getstratxt {
  color: #FFF;
 text-align: right;
 font-family: 'Inter';
-font-size: 20px;
 font-style: normal;
 font-weight: 500;
 line-height: 160%; /* 32px */

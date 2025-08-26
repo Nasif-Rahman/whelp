@@ -6,7 +6,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Image from 'next/image';
 import logo from "./image/logo.png";
-import image11 from "./image/image11.png";
+import image11 from "./image/image14.gif";
 import image12 from "./image/image12.png";
 import image13 from "./image/image13.png";
 
@@ -118,8 +118,10 @@ const Footer = () => {
     console.log("Submitted email:", email);
   };
     return (
-      <div className='footrbkgrnd'>
-        <div className='relative overflow-hidden'>
+      <div className='relative overflow-hidden'>
+         <Image className='w-[30%] absolute -bottom-[100%] left-1/2 -translate-x-1/2 z-[-1] grayscale brightness-30' src={image11} alt="Loading..."/>
+        <div className='relative overflow-hidden  footrbkgrnd'>
+         
           <svg className="w-[40%] absolute left-0 top-0" viewBox="0 0 1040 987" fill="none" xmlns="http://www.w3.org/2000/svg">
           <g filter="url(#filter0_f_4_13)">
           <ellipse cx="163.921" cy="169.252" rx="354.133" ry="134.789" transform="rotate(36.5717 163.921 169.252)" fill="#D9D9D9" fill-opacity="0.36"/>
@@ -132,7 +134,7 @@ const Footer = () => {
           </filter>
           </defs>
           </svg>
-          <svg className="w-[40%] absolute right-0 bottom-0" viewBox="0 0 962 1556" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg className="w-[40%] absolute right-0 bottom-0 z-[-1]" viewBox="0 0 962 1556" fill="none" xmlns="http://www.w3.org/2000/svg">
           <g filter="url(#filter0_f_4_14)">
           <ellipse cx="836.712" cy="778.416" rx="354.133" ry="134.789" transform="rotate(36.5717 836.712 778.416)" fill="#D9D9D9" fill-opacity="0.36"/>
           </g>

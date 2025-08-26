@@ -1,13 +1,14 @@
 'use client';
 
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useLayoutEffect  } from 'react';
 import gsap from 'gsap';
 
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SplitText from "gsap/SplitText";
 
 gsap.registerPlugin(SplitText);
+
 
 
 gsap.registerPlugin(ScrollTrigger);
@@ -22,26 +23,26 @@ const HeroPage = () => {
     // Animation for text elements
     gsap.from(textRef.current, {
       opacity: 0,
-      x: -100,
-      duration: 1.5,
+      y: -600,
+      duration: 2,
       ease: 'power2.out',
     });
 
     // Animation for buttons
     gsap.from(buttonRef.current, {
       opacity: 0,
-      y: 50,
-      duration: 1.5,
-      delay: 0.5, // Delay to make the buttons appear after text animation
+      y: 150,
+      duration: 1,
+      delay: 0, // Delay to make the buttons appear after text animation
       ease: 'power2.out',
     });
 
     // Animation for image
     gsap.from(imageRef.current, {
       opacity: 0,
-      x: 100,
-      duration: 1.5,
-      delay: 0.5,
+      y: 600,
+      duration: 3,
+      delay: 0,
       ease: 'power2.out',
     });
   }, []);
@@ -76,23 +77,6 @@ const HeroPage = () => {
   }, []);
 
 
- const containerRef = useRef(null);
-
-  useEffect(() => {
-    const container = containerRef.current;
-    const panels = gsap.utils.toArray(".panel");
-
-    gsap.to(panels, {
-      xPercent: -100 * (panels.length - 1), // move all panels horizontally
-      ease: "none",
-      scrollTrigger: {
-        trigger: container,
-        pin: true, // pin container while scrolling
-        scrub: 1, // smooth scrubbing
-        end: () => "+=" + container.offsetWidth, // scroll distance = width of container
-      },
-    });
-  }, []);
   
 
     return (
@@ -103,7 +87,7 @@ const HeroPage = () => {
                   <div className="Frame14 flex flex-col justify-center sm:justify-start items-center sm:items-starts w-full col-span-1 sm:col-span-9">
                       <div  className='inline-flex flex-col w-full mt-[12px] sm:mt-[13px] md:mt-[14px] lg:mt-[15px] xl:mt-[16px] 2xl:mt-[20px]'>
                           <div  className="Frame13 self-stretch flex flex-col justify-center sm:justify-start items-center sm:items-start gap-[14px]  sm:gap-[16px] xl:gap-[24px]">
-                              <h1 ref={containerRef} className="TradeLikeAProWithXonicCapital text-center sm:text-start text-[32px] sm:text-[36px] md:text-[40px] lg:text-[48px] xl:text-[64px] 2xl:text-[76px] items-center justify-start relative lg:flex-row flex-col">
+                              <h1 ref={textRef} className="TradeLikeAProWithXonicCapital text-center sm:text-start text-[28px] sm:text-[36px] md:text-[40px] lg:text-[48px] xl:text-[64px] 2xl:text-[76px] items-center justify-start relative lg:flex-row flex-col">
                               Get Custom Crypto <br className='sm:block hidden'/> Alerts and  <span className='befirst'>Be First <br className='sm:block hidden'/> to Spot Trending <br className='sm:block hidden'/> Tokens</span>
                              <svg xmlns="http://www.w3.org/2000/svg" className='absolute -bottom-17 left-[24%] w-[192px] -z-[1] xl:block hidden'  viewBox="0 0 192 189" fill="none">
                                 <path d="M104.092 40.5159C103.653 40.7621 103.497 41.3175 103.743 41.7564C103.989 42.1954 104.545 42.3517 104.984 42.1056L104.092 40.5159ZM58.2531 116.573L57.3522 116.436L58.2531 116.573ZM63.5254 98.0701C63.3015 97.6194 62.7547 97.4355 62.304 97.6594L54.9591 101.308C54.5083 101.532 54.3245 102.079 54.5483 102.529C54.7722 102.98 55.3191 103.164 55.7698 102.94L62.2986 99.697L65.5416 106.226C65.7655 106.676 66.3124 106.86 66.7631 106.636C67.2138 106.413 67.3977 105.866 67.1738 105.415L63.5254 98.0701ZM127.131 38.6003L126.733 39.4199C134.403 43.1472 138.535 52.8679 138.684 66.033C138.831 79.1372 135.01 95.3548 127.139 111.55L127.959 111.949L128.778 112.347C136.746 95.9521 140.658 79.4551 140.506 66.0125C140.355 52.6307 136.155 41.9723 127.529 37.7807L127.131 38.6003ZM127.959 111.949L127.139 111.55C119.269 127.746 108.879 140.771 98.4842 148.752C88.0413 156.77 77.8449 159.527 70.1751 155.8L69.7768 156.62L69.3785 157.439C78.0037 161.631 88.9793 158.348 99.5941 150.198C110.257 142.011 120.811 128.742 128.778 112.347L127.959 111.949ZM104.538 41.3108L104.984 42.1056C113.083 37.5638 120.688 36.4823 126.733 39.4199L127.131 38.6003L127.529 37.7807C120.728 34.4754 112.455 35.8267 104.092 40.5159L104.538 41.3108ZM69.7768 156.62L70.1751 155.8C65.1953 153.38 61.7098 148.45 59.8301 141.648C57.9502 134.846 57.7056 126.256 59.1541 116.709L58.2531 116.573L57.3522 116.436C55.8781 126.151 56.1057 135.013 58.0735 142.134C60.0415 149.255 63.7791 154.718 69.3785 157.439L69.7768 156.62ZM58.2531 116.573L59.1541 116.709C60.021 110.996 61.4925 104.953 63.573 98.7659L62.7093 98.4755L61.8456 98.1851C59.7341 104.465 58.2362 110.61 57.3522 116.436L58.2531 116.573Z" fill="url(#paint0_linear_4_304)"/>
@@ -127,8 +111,8 @@ const HeroPage = () => {
                   </div>
                   
                 </div>
-               <div className="grid md:grid-cols-2  gap-10 mt-[80px] sm:mt-[80px] md:mt-[36px] lg:mt-[40px] xl:mt-[48px] 2xl:mt-[60px] justify-between items-end">
-                  <div className='flex items-center justify-start gap-5 col-span-1'>
+               <div className="grid md:grid-cols-2 col-reverse   gap-10 mt-[80px] sm:mt-[80px] md:mt-[36px] lg:mt-[40px] xl:mt-[48px] 2xl:mt-[60px] justify-between items-end">
+                  <div className=' items-center justify-start gap-5 col-span-1 sm:flex hidden'>
                   <h1 className="scrolldown">
                     Scroll <br /> Down
                   </h1>
@@ -162,8 +146,8 @@ const HeroPage = () => {
                     </defs>
                   </svg>
                   </div>
-                  <div className='flex flex-col items-end min-h-[200px]' >
-                    <div data-speed="0.3" className="backgroundcard flex  p-[32px] w-full 2xl:w-6/8 relative group transition-transform duration-300 ease-in-out hover:scale-102 z-50 col-span-1">
+                  <div ref={imageRef} className='flex flex-col items-end min-h-[200px]' >
+                    <div data-speed="2" className="backgroundcard flex  p-[32px] w-full 2xl:w-6/8 relative group transition-transform duration-300 ease-in-out hover:scale-102 z-50 col-span-1">
                       <svg 
                         xmlns="http://www.w3.org/2000/svg" 
                         className="w-[30px] absolute -top-[10px] -right-[10px] group-hover:-top-[20px] group-hover:-right-[20px] duration-200" 
@@ -216,7 +200,7 @@ const HeroPage = () => {
                       <div className="">
                         <div className="">
                         
-                          <div className=" falconfont whitespace-normal ">
+                          <div className=" falconfont whitespace-normal text-[13px] sm:text-[14px] md:text-[15px] lg:text-[16px] xl:text-[20px] 2xl:text-[24px]">
                             <p className="whitespace-normal">
                               Flacon Tracker Is A Multi-Chain Telegram
                               Bot That Tracks Token Launches Across  
@@ -226,9 +210,9 @@ const HeroPage = () => {
                           </div>
                           {/* Button */}
                           <div className="mt-6 flex justify-center">
-                            <button className="getstarted w-full">
-                              <span className='getstratxt'>Get Started</span>
-                              <svg xmlns="http://www.w3.org/2000/svg" width="47" height="47" viewBox="0 0 47 47" fill="none">
+                            <button className="getstarted w-full py-[11px] sm:py-[12px] md:py-[13px] lg:py-[14px] xl:py-[15px] 2xl:py-[16px] pr-[11px] sm:pr-[12px] md:pr-[13px] lg:pr-[14px] xl:pr-[15px] 2xl:pr-[16px] pl-[14px] sm:pl-[15px] md:pl-[16px] lg:pl-[20px] xl:pl-[24px] 2xl:pl-[32px]">
+                              <span className='getstratxt text-[12px] sm:text-[13px] md:text-[14px] lg:text-[15px] xl:text-[16px] 2xl:text-[20px]'>Get Started</span>
+                              <svg xmlns="http://www.w3.org/2000/svg" className='w-[32px] lg:w-[36px] xl:w-[40px] 2xl:w-[48px]' viewBox="0 0 47 47" fill="none">
                               <g filter="url(#filter0_i_1_162)">
                               <circle cx="23.2297" cy="23.0422" r="23.0422" fill="#E8423A"/>
                               </g>
@@ -251,6 +235,23 @@ const HeroPage = () => {
                         </div>
                       </div>
                     </div>
+                  </div>
+                  <div className='flex items-center justify-start gap-5 col-span-1 sm:hidden'>
+                  <h1 className="scrolldown">
+                    Scroll <br /> Down
+                  </h1>
+
+                  <svg width="18" height="33" viewBox="0 0 18 33" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M16.5069 23.2544C16.8488 22.9127 17.4034 22.9127 17.7452 23.2544C18.0867 23.5962 18.0868 24.151 17.7452 24.4927L9.83212 32.4048C9.49039 32.7466 8.93666 32.7464 8.59482 32.4048L0.681732 24.4927L0.622162 24.4263C0.341489 24.0825 0.361176 23.575 0.681732 23.2544C1.00229 22.934 1.50985 22.9142 1.85361 23.1949L1.92001 23.2544L9.21298 30.5484L16.5069 23.2544ZM16.5069 11.8404C16.8488 11.4988 17.4035 11.4986 17.7452 11.8404C18.0868 12.1821 18.0867 12.7369 17.7452 13.0787L9.83212 20.9908C9.49035 21.3325 8.93665 21.3325 8.59482 20.9908L0.681732 13.0787L0.622162 13.0122C0.341489 12.6685 0.361176 12.1609 0.681732 11.8404C1.0023 11.5201 1.50991 11.5002 1.85361 11.7808L1.92001 11.8404L9.21298 19.1343L16.5069 11.8404ZM16.5069 0.426309C16.8488 0.0849173 17.4035 0.0846528 17.7452 0.426309C18.0869 0.76799 18.0866 1.32274 17.7452 1.66459L9.83212 9.5767C9.4903 9.91852 8.93664 9.91851 8.59482 9.5767L0.681732 1.66459L0.622162 1.59818C0.341551 1.25439 0.361198 0.746843 0.681732 0.426309C1.00231 0.106149 1.50996 0.0861869 1.85361 0.366739L1.92001 0.426309L9.21298 7.72025L16.5069 0.426309Z" fill="url(#paint0_linear_4_76)"/>
+                  <defs>
+                  <linearGradient id="paint0_linear_4_76" x1="9.21344" y1="0.170166" x2="9.21344" y2="32.6611" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="white" stop-opacity="0"/>
+                  <stop offset="1" stop-color="white"/>
+                  </linearGradient>
+                  </defs>
+                  </svg>
+
+
                   </div>
                 </div>
 
