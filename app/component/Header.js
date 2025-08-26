@@ -4,7 +4,9 @@ import { useEffect, useRef } from "react";
 import NavBar from './NavBar';
 import HeroPage from './HeroPage';
 import Image from 'next/image';
-import { gsap } from "gsap";    
+import { gsap } from "gsap";   
+import Video from 'next-video';
+import myvideo from '/videos/vidoe.mp4'; 
 
 
 const Header = () => {
@@ -96,9 +98,15 @@ const Header = () => {
           </filter>
           </defs>
           </svg>
-
-          
-
+          <div className='absolute top-0 -left-[15%] w-[200%] h-auto grayscale brightness-30 rotate-15'>
+          <Video src={myvideo} 
+            autoPlay 
+            muted 
+            loop 
+            playsInline 
+            controls={false}
+            className='absolute top-0 left-0 w-full h-full object-cover -z-[2]'> </Video>
+            </div>
 
             <NavBar/>
             <HeroPage/>

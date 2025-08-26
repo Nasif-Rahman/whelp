@@ -96,7 +96,7 @@ const HeroPage = () => {
   
 
     return (
-        <div id="Home" ref={buttonRef} className='relative pb-[36px] sm:pb-[40px] md:pb-[48px] lg:pb-[64px] xl:pb-[96px] 2xl:pb-[113px] px-6 container mx-auto sm:px-0'>
+        <div id="Home" ref={buttonRef} className='relative pb-[36px] sm:pb-[40px] md:pb-[48px] lg:pb-[64px] xl:pb-[96px] 2xl:pb-[113px] px-6 container mx-auto sm:px-0 z-[5]'>
           <div className='relative z-[2] '>
             <div className='pt-[100px] sm:pt-[140px] md:pt-[110px] lg:pt-[140px] xl:pt-[180px] 2xl:pt-[220px] sm:pb-0 pb-[50px] container mx-auto px-[24px] sm:px-0 w-full'>
                 <div  className='flex items-center justify-center sm:flex-row flex-col'>
