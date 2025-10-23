@@ -1129,6 +1129,17 @@ line-height: 20px; /* 142.857% */
 letter-spacing: -0.09px;
 }
 
+.learnmore{
+color: #666;
+font-family: Inter;
+font-size: 14px;
+font-style: normal;
+font-weight: 400;
+line-height: 20px; /* 142.857% */
+letter-spacing: -0.09px;
+
+}
+
 .scrolldown{
 opacity: 0.7;
 color: #FFF;

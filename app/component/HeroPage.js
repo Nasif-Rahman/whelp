@@ -82,8 +82,8 @@ const HeroPage = () => {
     return (
         <div id="Home" ref={buttonRef} className='relative pb-[36px] sm:pb-[40px] md:pb-[48px] lg:pb-[64px] xl:pb-[96px] 2xl:pb-[113px] px-6 container mx-auto sm:px-0 z-[5]'>
           <div className='relative z-[2] '>
-            <div className='pt-[100px] sm:pt-[140px] md:pt-[110px] lg:pt-[140px] xl:pt-[180px] 2xl:pt-[220px] sm:pb-0 pb-[50px] container mx-auto px-[24px] sm:px-0 w-full'>
-                <div  className='flex items-center justify-center sm:flex-row flex-col'>
+            <div className='pt-[5px] sm:pt-[10px] md:pt-[10px] lg:pt-[20px] xl:pt-[30px]sm:pb-0 pb-[50px] container mx-auto px-[24px] sm:px-0 w-full'>
+                <div  className='flex items-center justify-between sm:flex-row flex-col'>
                   <div className="Frame14 flex flex-col justify-center sm:justify-start items-center sm:items-starts w-full col-span-1 sm:col-span-9">
                       <div  className='inline-flex flex-col w-full mt-[12px] sm:mt-[13px] md:mt-[14px] lg:mt-[15px] xl:mt-[16px] 2xl:mt-[20px]'>
                           <div  className="Frame13 self-stretch flex flex-col justify-center sm:justify-start items-center sm:items-start gap-[14px]  sm:gap-[16px] xl:gap-[24px]">
@@ -96,7 +96,7 @@ const HeroPage = () => {
                   </div>
                   
                 </div>
-               <div className="grid md:grid-cols-2 col-reverse justify-between items-end">
+               <div className="grid md:grid-cols-2 col-reverse  items-end">
                   <div className=' items-center justify-start gap-5 col-span-1 sm:flex hidden'>
                   
 
@@ -120,6 +120,12 @@ const HeroPage = () => {
                               <span className='getstratxt text-[12px] sm:text-[13px] md:text-[14px] lg:text-[15px] xl:text-[16px] 2xl:text-[20px]'>Get Started</span>
                               
                             </button>
+                            <button className='learnmore Link-manu-bar cursor-pointer font-medium px-[11px] sm:px-[12px] md:px-[13px] lg:px-[14px] xl:px-[15px] 2xl:px-[17px] py-[4px] lg:py-[8px] flex items-center gap-1.5'>Learn more
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="12" viewBox="0 0 13 12" fill="none">
+                          <path d="M4.91992 1.5H11.4199V8H10.4199V3.207L3.27392 10.354L2.56592 9.646L9.71292 2.5H4.91992V1.5Z" fill="#666666"/>
+                        </svg>
+                      </button>
+
                           </div>
                         </div>
                       </div>
