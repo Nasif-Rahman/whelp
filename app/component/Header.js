@@ -5,7 +5,7 @@ import NavBar from './NavBar';
 import HeroPage from './HeroPage';
 import Image from 'next/image';
 import { gsap } from "gsap";   
-import Video from 'next-video';
+
 import myvideo from '/videos/vidoe.mp4'; 
 
 
@@ -72,7 +72,7 @@ const Header = () => {
       );
     }, []);
     return (
-        <div className='relative overflow-hidden'>
+        <div className='relative overflow-hidden bg-white'>
           <svg className="w-[40%] absolute left-0 top-0" viewBox="0 0 1040 987" fill="none" xmlns="http://www.w3.org/2000/svg">
           <g filter="url(#filter0_f_4_13)">
           <ellipse cx="163.921" cy="169.252" rx="354.133" ry="134.789" transform="rotate(36.5717 163.921 169.252)" fill="#D9D9D9" fill-opacity="0.36"/>
@@ -98,15 +98,7 @@ const Header = () => {
           </filter>
           </defs>
           </svg>
-          <div className='absolute top-0 -left-[15%] w-[200%] h-auto grayscale brightness-30 rotate-15'>
-          <Video src={myvideo} 
-            autoPlay 
-            muted 
-            loop 
-            playsInline 
-            controls={false}
-            className='absolute top-0 left-0 w-full h-full object-cover -z-[2]'> </Video>
-            </div>
+          
 
             <NavBar/>
             <HeroPage/>
